@@ -295,15 +295,34 @@
     }
     .footer-credits span { display: block; margin-bottom: 4px; }
     .footer-credits span:last-child { margin-bottom: 0; }
-    .search-container { min-width: 0; }
-    #topicInput { min-width: 0; }
-    .language-selector { margin-top: 52px; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    body{min-height:100svh;padding:0 clamp(18px,5vw,40px);background:#f7f6f2}
+    body.dark-mode{background:#161719}
+    .container{max-width:660px;flex:1;padding-block:100px 24px}
+    .wordmark{position:absolute;top:23px;left:0;margin:0;font-size:11px;font-weight:700;letter-spacing:.2em}
+    .top-controls{top:10px;right:-3px}
+    .icon-btn,.lang-btn{min-height:44px;min-width:44px}
+    .lang-btn{padding-inline:16px}
+    .icon-btn:focus-visible,.lang-btn:focus-visible,#generateBtn:focus-visible{outline:2px solid var(--input-focus-border-color);outline-offset:2px}
+    h1{font-family:var(--font-family-serif-quote);font-size:clamp(40px,7vw,76px);line-height:1.08;letter-spacing:-.055em;margin:0 0 25px;color:var(--text-color)}
+    .language-selector{margin:0 0 22px}
+    .search-container{min-width:0;margin-bottom:19px;border-radius:18px}
+    .search-container:focus-within{outline:2px solid var(--input-focus-border-color);outline-offset:2px}
+    #topicInput{min-width:0;height:56px;border-radius:18px 0 0 18px}
+    #topicInput::placeholder{color:#68666a}
+    .dark-mode #topicInput::placeholder{color:#a9a8ac}
+    #generateBtn{width:55px;min-height:55px;padding:0;border-radius:0 18px 18px 0}
+    .quote-display{width:min(100%,580px);max-width:none;min-height:118px;padding:20px clamp(18px,5vw,36px);border-radius:18px;line-height:1.4}
+    .quote-display.has-content{background:#fff}
+    .dark-mode .quote-display.has-content{background:#202125}
+    .initial-message{color:#58575b}
+    .dark-mode .initial-message{color:#bcbac1}
+    .footer-credits,.dark-mode .footer-credits{color:var(--text-color);opacity:.8;max-width:620px}
+    @media(prefers-reduced-motion:reduce){ *, *::before, *::after{transition:none!important} }
   </style>
 
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="top-controls">
         <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle dark mode">
             <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -311,11 +330,13 @@
         </button>
     </div>
 
-    <div class="language-selector">
+    <p class="wordmark">THE SPARKS</p>
+    <div class="language-selector" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="en" id="langBtnEn">English</button>
         <button class="lang-btn" data-lang="th" id="langBtnTh">ไทย (Thai)</button>
     </div>
 
+    <h1 id="pageTitle">A line for right now.</h1>
     <div class="search-container">
       <input
         type="text"
@@ -343,13 +364,13 @@
     </div>
     <div id="quoteDisplay" class="quote-display" aria-live="polite"></div>
     <div id="errorDisplay" class="error-display" role="status" hidden></div>
-  </div>
+  </main>
 
-  <div class="footer-credits">
+  <footer class="footer-credits">
     <span id="modeHint"></span>
     <span>&copy; 2025 THE SPARKs by wiqnnc_</span>
-    <span><span class="love">Made with love by Win</span>.</span>
-  </div>
+    <span><span class="love">Made with love by Win</span></span>
+  </footer>
 
   <script type="module" src="./sparks.js"></script>
 </body>

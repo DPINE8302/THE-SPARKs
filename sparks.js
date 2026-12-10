@@ -83,8 +83,8 @@ const moods = [
   ['courage', /\b(fear\w*|afraid|brave|courage|nervous|scared)\b|กลัว|ความกล้า|ประหม่า/iu],
 ];
 const copy = {
-  en: {placeholder: "What's on your mind?", initial: "Write about stress, a dream, or a change. Get a short line to sit with.", empty: "Type a feeling or topic first.", generate:"Find a spark", theme:"Toggle dark mode", hint:"A small collection of original lines. Your words stay on this device."},
-  th: {placeholder:"ตอนนี้กำลังคิดอะไรอยู่?",initial:"ลองพิมพ์ความกังวล ความฝัน หรือเรื่องที่กำลังเปลี่ยนไป แล้วอ่านประโยคสั้น ๆ ที่ช่วยให้ได้มุมมองใหม่",empty:"พิมพ์ความรู้สึกหรือหัวข้อก่อนนะ",generate:"หาแรงบันดาลใจ",theme:"สลับโหมดสีเข้ม",hint:"ประโยคต้นฉบับคัดสรร ข้อความที่พิมพ์ไม่ออกจากอุปกรณ์นี้"},
+  en: {title: "A line for right now.", placeholder: "What's on your mind?", initial: "Write about stress, a dream, or a change. Get a short line to sit with.", empty: "Type a feeling or topic first.", generate:"Find a spark", theme:"Toggle dark mode", hint:"A small collection of original lines. Your words stay on this device."},
+  th: {title: "ประโยคสำหรับตอนนี้", placeholder:"ตอนนี้กำลังคิดอะไรอยู่?",initial:"ลองพิมพ์ความกังวล ความฝัน หรือเรื่องที่กำลังเปลี่ยนไป แล้วอ่านประโยคสั้น ๆ ที่ช่วยให้ได้มุมมองใหม่",empty:"พิมพ์ความรู้สึกหรือหัวข้อก่อนนะ",generate:"หาแรงบันดาลใจ",theme:"สลับโหมดสีเข้ม",hint:"ประโยคต้นฉบับคัดสรร ข้อความที่พิมพ์ไม่ออกจากอุปกรณ์นี้"},
 };
 const byId = (id) => document.getElementById(id);
 const input = byId('topicInput'), box = byId('quoteDisplay'), generate = byId('generateBtn'), error = byId('errorDisplay'), theme = byId('themeToggleBtn');
@@ -102,6 +102,7 @@ function renderLanguage(next) {
     button.setAttribute('aria-pressed',String(language===code));
   }
   const c = copy[language];
+  byId('pageTitle').textContent = c.title;
   input.placeholder = c.placeholder;
   input.setAttribute('aria-label',c.placeholder);
   generate.setAttribute('aria-label',c.generate);
