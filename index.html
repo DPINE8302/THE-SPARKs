@@ -295,14 +295,12 @@
     }
     .footer-credits span { display: block; margin-bottom: 4px; }
     .footer-credits span:last-child { margin-bottom: 0; }
+    .search-container { min-width: 0; }
+    #topicInput { min-width: 0; }
+    .language-selector { margin-top: 52px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
-<script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
-  }
-}
-</script>
+
 </head>
 <body>
   <div class="container">
@@ -321,7 +319,7 @@
     <div class="search-container">
       <input
         type="text"
-        id="topicInput"
+        id="topicInput" maxlength="160" autocomplete="off"
         placeholder="What's on your mind?"
         aria-label="Enter your feeling or topic"
       />
@@ -344,15 +342,15 @@
       </button>
     </div>
     <div id="quoteDisplay" class="quote-display" aria-live="polite"></div>
-    <div id="loadingIndicator" class="loading-indicator" style="display: none;"></div>
-    <div id="errorDisplay" class="error-display" style="display: none;"></div>
+    <div id="errorDisplay" class="error-display" role="status" hidden></div>
   </div>
 
   <div class="footer-credits">
+    <span id="modeHint"></span>
     <span>&copy; 2025 THE SPARKs by wiqnnc_</span>
-    <span><span class="love">Made with love by Win</span>. Special thanks to Gemini.</span>
+    <span><span class="love">Made with love by Win</span>.</span>
   </div>
 
-  <script type="module" src="index.tsx"></script>
+  <script type="module" src="./sparks.js"></script>
 </body>
 </html>
