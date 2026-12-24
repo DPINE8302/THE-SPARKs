@@ -96,6 +96,7 @@ let language, dark, last = {};
 function renderLanguage(next) {
   language = next;
   document.documentElement.lang = language;
+  byId('versionSwitch')?.setAttribute('aria-label', language === 'th' ? 'เวอร์ชัน' : 'Versions');
   save('sparks-language', language);
   for (const [code, button] of [['en',en],['th',th]]) {
     button.classList.toggle('active',language===code);

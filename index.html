@@ -320,6 +320,7 @@
     @media(prefers-reduced-motion:reduce){ *, *::before, *::after{transition:none!important} }
   </style>
 
+  <link rel="stylesheet" href="./version-switch.css" />
 </head>
 <body>
   <main class="container">
@@ -331,6 +332,10 @@
     </div>
 
     <p class="wordmark">THE SPARKS</p>
+    <nav id="versionSwitch" class="version-switch" aria-label="Versions">
+      <a href="./" aria-current="page">THE SPARKs</a>
+      <a href="./timeless/">Timeless Sparks</a>
+    </nav>
     <div class="language-selector" role="group" aria-label="Language">
         <button class="lang-btn active" data-lang="en" id="langBtnEn">English</button>
         <button class="lang-btn" data-lang="th" id="langBtnTh">ไทย (Thai)</button>

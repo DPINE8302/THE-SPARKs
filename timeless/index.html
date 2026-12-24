@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timeless Sparks</title>
+  <meta name="theme-color" content="#f6f2ea">
+  <style>
+    /* === CSS (Existing CSS from V1.0) === */
+
+
+
+    :root {
+      --background-color: #fdfdfd;
+      --text-color: #333;
+      --input-border-color: #e0e0e0;
+      --input-focus-border-color: #007aff; /* Apple Blue */
+      --button-bg-color: transparent;
+      --button-icon-color: #555;
+      --button-hover-icon-color: #007aff;
+      --quote-text-color: #2c2c2c; 
+      --quote-bg-color: #fbfaf7; 
+      --quote-shadow-color: rgba(0, 0, 0, 0.07);
+      --quote-mark-color: #a08c78; 
+      --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji",
+        "Segoe UI Emoji", "Segoe UI Symbol";
+      --font-family-serif-quote: 'Lora', Georgia, serif; 
+      --footer-text-color: #777;
+      --lang-button-bg: #f0f0f0;
+      --lang-button-text: #555;
+      --lang-button-active-bg: var(--input-focus-border-color);
+      --lang-button-active-text: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family-sans);
+      background-color: var(--background-color);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1; 
+      justify-content: center;
+    }
+
+    /* NEW: Language Selector Styles */
+    .language-selector {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 10px;
+    }
+    .lang-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+        font-weight: 500;
+        border: 1px solid var(--input-border-color);
+        background-color: var(--lang-button-bg);
+        color: var(--lang-button-text);
+        border-radius: 18px; /* Pill shape */
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .lang-btn:hover {
+        border-color: #ccc;
+        background-color: #e7e7e7;
+    }
+    .lang-btn.active {
+        background-color: var(--lang-button-active-bg);
+        color: var(--lang-button-active-text);
+        border-color: var(--lang-button-active-bg);
+    }
+
+
+    .search-container {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 580px;
+      margin-bottom: 45px; 
+      background-color: #fff;
+      border: 1px solid var(--input-border-color);
+      border-radius: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    .search-container:focus-within {
+      border-color: var(--input-focus-border-color);
+      box-shadow: 0 2px 10px rgba(0, 122, 255, 0.15);
+    }
+
+    #topicInput {
+      flex-grow: 1;
+      border: none;
+      outline: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-family: var(--font-family-sans);
+      background-color: transparent;
+      color: var(--text-color);
+      border-radius: 24px 0 0 24px;
+    }
+
+    #topicInput::placeholder {
+      color: #999;
+    }
+
+    #generateBtn {
+      background-color: var(--button-bg-color);
+      border: none;
+      padding: 10px 18px 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 24px 24px 0;
+      transition: background-color 0.2s ease;
+    }
+    
+    #generateBtn:disabled svg {
+        stroke: #bbb;
+    }
+    #generateBtn:disabled {
+        cursor: not-allowed;
+    }
+
+    #generateBtn svg {
+      stroke: var(--button-icon-color);
+      transition: stroke 0.2s ease-in-out;
+    }
+
+    #generateBtn:hover:not(:disabled) svg,
+    #generateBtn:focus:not(:disabled) svg {
+      stroke: var(--button-hover-icon-color);
+    }
+
+    .quote-display {
+      font-family: var(--font-family-serif-quote);
+      margin-top: 25px;
+      font-size: clamp(1.4rem, 3.5vw, 2rem); 
+      font-weight: 500; 
+      color: var(--quote-text-color);
+      line-height: 1.7; 
+      min-height: 100px;
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                  background-color 0.5s ease, 
+                  box-shadow 0.5s ease;
+      max-width: 85%; 
+      white-space: pre-wrap;
+      padding: 30px 35px; 
+      border-radius: 8px; 
+      text-align: center; 
+      background-color: transparent;
+      box-shadow: none;
+      border: 1px solid transparent; 
+    }
+
+    .quote-display.visible {
+      opacity: 1;
+      transform: translateY(0);
+      background-color: var(--quote-bg-color);
+      box-shadow: 0 5px 25px var(--quote-shadow-color);
+    }
+
+    .quote-mark {
+        color: var(--quote-mark-color);
+        font-weight: 600; 
+        font-size: 1.1em; 
+        font-style: italic; 
+        margin: 0 0.1em; 
+    }
+    .quote-mark.open {
+        margin-right: 0.2em;
+    }
+    .quote-mark.close {
+        margin-left: 0.2em;
+    }
+
+
+    .loading-indicator,
+    .error-display {
+      margin-top: 20px;
+      font-size: 1rem;
+      font-family: var(--font-family-sans); 
+      color: #777;
+      min-height: 20px;
+    }
+
+    .error-display {
+      color: #d93025;
+      font-weight: 500;
+    }
+
+    .footer-credits {
+        font-family: var(--font-family-sans);
+        font-size: 0.8em;
+        color: var(--footer-text-color);
+        text-align: center;
+        padding: 20px 10px 15px 10px;
+        width: 100%;
+        line-height: 1.5;
+    }
+
+    .footer-credits span {
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .footer-credits span:last-child {
+        margin-bottom: 0;
+    }
+
+    :root { --background-color:#f6f2ea; --input-focus-border-color:#18534a; --lang-button-active-bg:#18534a; --lang-button-bg:#ece6db; --text-color:#172b27; --input-border-color:#c6c3b8; --quote-bg-color:#fffdf7; --quote-text-color:#172b27; --quote-mark-color:#677d76; }
+    body { min-height:100dvh; padding:22px; }
+    .container { justify-content:flex-start; max-width:670px; padding:clamp(28px, 9vh, 100px) 0 16px; }
+    .quote-brand { color:#41665e; font-size:.74rem; font-weight:760; letter-spacing:.16em; }
+    #quoteTitle { margin:.24em 0 .15em; font-size:clamp(2.35rem, 7vw, 5rem); font-weight:750; letter-spacing:-.06em; line-height:1.02; text-wrap:balance; }
+    :lang(th) #quoteTitle { letter-spacing:0; font-size:clamp(2rem, 6vw, 4rem); line-height:1.3; }
+    #quoteIntro { margin:0 0 22px; line-height:1.5; color:#45615a; }
+    .language-selector { margin:0 0 15px; gap:6px; background:#e9e4d9; border-radius:14px; padding:3px; }
+    .lang-btn { min-height:42px; border:0; border-radius:11px; }
+    .search-container { border-radius:15px; margin-bottom:10px; box-shadow:none; gap:4px; }
+    #topicInput { min-width:0; border-radius:15px; }
+    #topicInput::placeholder { color:#637671; }
+    #generateBtn { color:#18534a; flex:none; min-width:48px; min-height:48px; }
+    .topics { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+    .topics button { min-height:44px; padding:6px 12px; border-radius:9px; border:1px solid transparent; background:transparent; color:#21554a; font:inherit; font-size:.86rem; cursor:pointer; }
+    .topics button:hover { border-color:#b9c6bc; background:#ede8dd; }
+    .quote-display { display:none; min-height:0; padding:clamp(19px,4vw,36px); border-radius:19px; max-width:580px; width:100%; box-sizing:border-box; margin-top:16px; }
+    .quote-display.visible { display:block; }
+    .footer-credits { color:#516660; box-sizing:border-box; }
+    #quoteSource:empty { display:none; }
+    :where(button,input):focus-visible { outline:3px solid #18534a; outline-offset:3px; }
+    #topicInput:focus-visible { outline:0; }
+    .search-container:focus-within { outline:3px solid #18534a; outline-offset:3px; box-shadow:none; }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  </style>
+  <link rel="stylesheet" href="../version-switch.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="version-switch" aria-label="Versions">
+      <a href="../">THE SPARKs</a>
+      <a href="./" aria-current="page">Timeless Sparks</a>
+    </nav>
+    <div class="quote-brand">TIMELESS SPARKS</div>
+    <h1 id="quoteTitle">Words for right now.</h1>
+    <p id="quoteIntro">Tell us what’s on your mind, or start with a topic.</p>
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="en" id="langBtnEn">English</button>
+        <button class="lang-btn" data-lang="th" id="langBtnTh">ไทย (Thai)</button>
+    </div>
+
+    <div class="search-container">
+      <input
+        type="text"
+        id="topicInput"
+        placeholder="What's on your mind?" maxlength="220"
+        aria-label="Enter your feeling or topic"
+      />
+      <button id="generateBtn" aria-label="Generate quote">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="feather feather-arrow-right-circle"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 16 16 12 12 8"></polyline>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="topics" role="group" aria-label="Suggested topics">
+      <button type="button" data-quick="0">Studying</button>
+      <button type="button" data-quick="1">Stress</button>
+      <button type="button" data-quick="2">Starting over</button>
+    </div>
+    <div id="quoteDisplay" class="quote-display" aria-live="polite"></div>
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+      Finding that perfect line...
+    </div>
+    <div id="quoteSource" class="footer-credits" aria-live="polite"></div>
+    <div id="errorDisplay" role="alert" class="error-display" style="display: none;"></div>
+  </div>
+
+  <div class="footer-credits">
+    <span>All Rights Reserved 2025 wiqnnc_</span>
+    <span><span class="love">Made with love by Win</span>. Special thanks to Gemini.</span>
+  </div>
+
+  <script>
+    const topicInput = document.getElementById('topicInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const quoteDisplay = document.getElementById('quoteDisplay');
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const errorDisplay = document.getElementById('errorDisplay');
+
+    // NEW: Language Selector Elements and State
+    const langBtnEn = document.getElementById('langBtnEn');
+    const langBtnTh = document.getElementById('langBtnTh');
+    let currentLanguage = 'en'; // Default language
+
+    const quoteSource = document.getElementById('quoteSource');
+    // Public and local static hosts always use the original curated library.
+    // A separately configured private server may explicitly opt into the historical API.
+    const backendEnabled = !/(?:^|\.)github\.io$/.test(location.hostname)
+      && /^https?:$/.test(location.protocol)
+      && new URLSearchParams(location.search).get('backend') === '1';
+    const library = [
+      {match: /exam|test|stud(?:y|ying)|school|สอบ|เรียน|อ่านหนังสือ/i,
+       en: ['One quiet hour of practice can change a loud day of doubt.', 'Start with one question. Confidence catches up.'],
+       th: ['ไม่ต้องพร้อมทั้งบท เริ่มจากข้อเดียวก่อนก็ได้', 'หนึ่งชั่วโมงที่ตั้งใจ มีค่ากว่าทั้งวันที่มัวกังวล']},
+      {match: /tired|stress|overwhelm|burnout|เหนื่อย|เครียด|หมดไฟ/i,
+       en: ['Rest is not the opposite of progress. It keeps progress possible.', 'When everything feels urgent, pick the one thing that truly needs you.'],
+       th: ['การพักไม่ได้ทำให้เดินช้าลง แต่ทำให้ยังเดินต่อไหว', 'ถ้าทุกเรื่องดูเร่งไปหมด เลือกแค่เรื่องที่ต้องการเราจริง ๆ']},
+      {match: /love|heart|miss|lonely|รัก|คิดถึง|อกหัก|เหงา/i,
+       en: ['Missing someone does not mean you have to return.', 'Leave room for the people who meet you halfway.'],
+       th: ['คิดถึงได้ โดยไม่ต้องเดินกลับไปที่เดิม', 'เก็บพื้นที่ไว้ให้คนที่เดินเข้ามาหาเราครึ่งทางเหมือนกัน']},
+      {match: /fail|lost|start|dream|fear|กลัว|เริ่ม|แพ้|ล้ม|ฝัน/i,
+       en: ['The wrong turn still teaches you how to read the map.', 'You do not need the whole road. You need the next honest step.'],
+       th: ['หลงทางไม่ได้แปลว่าเดินฟรี อย่างน้อยเราก็อ่านแผนที่เก่งขึ้น', 'ไม่ต้องเห็นทางทั้งเส้น แค่เห็นก้าวถัดไปก็พอ']}
+    ];
+    const general = {
+      en: ['A small choice you keep making can become a different life.', 'Give today a job small enough to finish.', 'Do not wait for courage to arrive before opening the door.'],
+      th: ['การเลือกเรื่องเล็ก ๆ ซ้ำ ๆ อาจค่อย ๆ เปลี่ยนทั้งชีวิต', 'วันนี้ให้ตัวเองทำเรื่องเล็ก ๆ สักอย่างให้เสร็จ', 'ไม่ต้องรอให้หายกลัวถึงค่อยเปิดประตู']
+    };
+    const lastQuote = {};
+    function selectLocal(topic, language) {
+      const set = library.find(group => group.match.test(topic)) || general;
+      const choices = set[language].filter(line => line !== lastQuote[language]);
+      const line = choices[Math.floor(Math.random() * choices.length)];
+      lastQuote[language] = line;
+      return line;
+    }
+    function showQuote(text, language, local) {
+      const mark = side => {
+        const el = document.createElement('span');
+        el.className = 'quote-mark ' + side;
+        el.textContent = side === 'open' ? '“' : '”';
+        return el;
+      };
+      quoteDisplay.replaceChildren(mark('open'), document.createTextNode(text), mark('close'));
+      quoteDisplay.classList.add('visible');
+      quoteSource.textContent = local
+        ? (language === 'th' ? 'จากคลังข้อความ ไม่ได้สร้างใหม่ด้วย AI' : 'From the quote library · not AI-generated')
+        : '';
+    }
+
+    const backendApiUrl = '/api/get-quote'; 
+
+    // NEW: Function to update placeholder based on language
+    function updatePlaceholder() {
+        document.documentElement.lang = currentLanguage;
+        document.querySelector('.version-switch').setAttribute('aria-label', currentLanguage === 'th' ? 'เวอร์ชัน' : 'Versions');
+        const isThai = currentLanguage === 'th';
+        document.getElementById('quoteTitle').textContent = isThai ? 'ถ้อยคำสำหรับตอนนี้' : 'Words for right now.';
+        document.getElementById('quoteIntro').textContent = isThai ? 'บอกเราว่ากำลังคิดอะไรอยู่ หรือเลือกหัวข้อด้านล่าง' : 'Tell us what’s on your mind, or start with a topic.';
+        document.querySelector('.topics').setAttribute('aria-label', isThai ? 'หัวข้อแนะนำ' : 'Suggested topics');
+        document.querySelectorAll('[data-quick]').forEach((chip, i) => { chip.textContent = (isThai ? ['เรื่องเรียน','ความเครียด','เริ่มใหม่'] : ['Studying','Stress','Starting over'])[i]; });
+        quoteSource.textContent = '';
+        errorDisplay.style.display = 'none';
+        loadingIndicator.textContent = currentLanguage === 'th' ? 'กำลังหาข้อความที่เหมาะ…' : 'Finding that perfect line…';
+        topicInput.setAttribute('aria-label', currentLanguage === 'th' ? 'บอกความรู้สึกหรือหัวข้อ' : 'Enter your feeling or topic');
+        generateBtn.setAttribute('aria-label', currentLanguage === 'th' ? 'หาข้อความ' : 'Find a quote');
+        langBtnEn.setAttribute('aria-pressed', String(currentLanguage === 'en'));
+        langBtnTh.setAttribute('aria-pressed', String(currentLanguage === 'th'));
+        if (currentLanguage === 'en') {
+            topicInput.placeholder = "What’s on your mind?";
+            // You could also change button text, loading text, etc. here if needed
+        } else if (currentLanguage === 'th') {
+            topicInput.placeholder = "ตอนนี้คุณรู้สึกยังไง?";
+        }
+    }
+    updatePlaceholder(); // Set initial placeholder
+
+    // NEW: Event listeners for language buttons
+    langBtnEn.addEventListener('click', () => {
+        if (currentLanguage !== 'en') {
+            currentLanguage = 'en';
+            langBtnEn.classList.add('active');
+            langBtnTh.classList.remove('active');
+            updatePlaceholder();
+            // Optionally, clear previous quote if language changes
+            quoteDisplay.classList.remove('visible');
+            quoteDisplay.innerHTML = '';
+        }
+    });
+
+    langBtnTh.addEventListener('click', () => {
+        if (currentLanguage !== 'th') {
+            currentLanguage = 'th';
+            langBtnTh.classList.add('active');
+            langBtnEn.classList.remove('active');
+            updatePlaceholder();
+            quoteDisplay.classList.remove('visible');
+            quoteDisplay.innerHTML = '';
+        }
+    });
+
+
+    async function fetchQuote(topic) {
+      quoteDisplay.classList.remove('visible');
+      quoteDisplay.innerHTML = '';
+      errorDisplay.style.display = 'none';
+      errorDisplay.textContent = '';
+      loadingIndicator.style.display = 'block';
+      generateBtn.disabled = true;
+      topicInput.disabled = true;
+
+      const language = currentLanguage;
+      quoteSource.textContent = '';
+      langBtnEn.disabled = langBtnTh.disabled = true;
+      try {
+        if (!backendEnabled) {
+          showQuote(selectLocal(topic, language), language, true);
+          return;
+        }
+        const response = await fetch(backendApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({topic, language})
+        });
+        if (!response.ok) throw new Error('Quote service unavailable.');
+        const data = await response.json();
+        if (typeof data.quote !== 'string' || !data.quote.trim()) throw new Error('No quote returned.');
+        showQuote(data.quote, language, false);
+      } catch {
+        showQuote(selectLocal(topic, language), language, true);
+      } finally {
+        loadingIndicator.style.display = 'none';
+        langBtnEn.disabled = langBtnTh.disabled = false;
+        generateBtn.disabled = false;
+        topicInput.disabled = false;
+      }
+    }
+
+    document.querySelectorAll('[data-quick]').forEach(chip => chip.addEventListener('click', () => {
+      if (generateBtn.disabled) return;
+      topicInput.value = chip.textContent;
+      generateBtn.click();
+    }));
+
+    generateBtn.addEventListener('click', () => {
+      const topic = topicInput.value.trim();
+      if (topic) {
+        fetchQuote(topic);
+      } else {
+        // Adjust empty topic message based on language if desired
+        let emptyTopicMsg = "What's the scene? Give me a topic.";
+        if (currentLanguage === 'th') {
+            emptyTopicMsg = "กำลังคิดเรื่องอะไรอยู่? บอกหัวข้อมาหน่อย";
+        }
+        quoteSource.textContent = '';
+        errorDisplay.textContent = emptyTopicMsg;
+        errorDisplay.style.display = 'block';
+        quoteDisplay.classList.remove('visible');
+        quoteDisplay.innerHTML = '';
+      }
+    });
+
+    topicInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing) {
+        e.preventDefault();
+        generateBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
